@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sorpresa</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav">
+      <a href="#s1" class="logo">🎉</a>
+      <a href="#s2">Recuerdos</a>
+      <a href="#s3">Lo que se viene</a>
+      <a href="#s4">El squad</a>
+      <div class="audio-controls">
+        <button id="playBtn" class="btn" aria-pressed="false" aria-label="Reproducir/Pausar">▶︎</button>
+        <button id="muteBtn" class="btn" aria-pressed="false" aria-label="Silenciar">🔊</button>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Cada sección define su pista con data-audio -->
+    <section id="s1" class="panel">
+      <div class="inner">
+        <h1>¡Feliz Cumple Rickardiski! 🎂</h1>
+        <p>El mejor equipo te manda esta pagina para celebrarte en tu dia.</p>
+        
+        <a href="#s2" class="next btn">Siguiente ↓</a>
+      </div>
+    </section>
+
+    <section id="s2" class="panel">
+      <div class="inner">
+        <h2>Recuerdos</h2>
+        <p>Como olvidar esos dias en viña</p>
+        <video loop playsinline controls>
+            <source src="assets/vina.mp4" type="video/mp4">
+        </video>
+        <a href="#s3" class="next btn">Siguiente ↓</a>
+      </div>
+    </section>
+
+    <section id="s3" class="panel" data-audio="assets/everybreath.mp3">
+      <div class="inner">
+        <h2>Lo que se viene</h2>
+        <p>Este viernes vamos a celebrar a lo grande y te prometemos que por lo menos uno de nosotros quedara asi</p>
+        <img src="assets/viernes.jpg" alt="Foto 3">
+        <a href="#s4" class="next btn">Siguiente ↓</a>
+      </div>
+    </section>
+    
+
+    <section id="s4" class="panel" data-audio="assets/dontstop.mp3">
+      <div class="inner">
+        <h2>El squad</h2>
+        <p>Ojala sigamos acumlando anecdotas como aquellas en viña</p>
+        <div class="photo-grid">
+      <img src="assets/foto1.jpeg" alt="Recuerdo 1">
+      <video autoplay muted loop playsinline>
+        <source src="assets/video1.mp4" type="video/mp4">
+      </video>
+      <img src="assets/foto2.jpeg" alt="Recuerdo 3">
+      <img src="assets/foto3.jpeg" alt="Recuerdo 4">
+    </div>
+        <a href="#s1" class="next btn">Volver ↑</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Reproductor global -->
+  <audio id="player" preload="auto"></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

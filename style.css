@@ -1,0 +1,77 @@
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#0f0f14;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+
+/* Header / Nav */
+.site-header{
+  position:sticky;top:0;z-index:10;
+  background:rgba(15,15,20,.6);backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(255,255,255,.06)
+}
+.nav{
+  max-width:1100px;margin:0 auto;display:flex;gap:14px;align-items:center;
+  padding:10px 16px
+}
+.nav a{color:#fff;text-decoration:none;opacity:.9}
+.nav a:hover{opacity:1}
+.logo{font-size:20px}
+.audio-controls{margin-left:auto;display:flex;gap:8px}
+.btn{
+  background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:10px;
+  padding:8px 12px;cursor:pointer
+}
+.btn:hover{background:rgba(255,255,255,.2)}
+.next{background:linear-gradient(135deg,#ff66c4,#8b5cf6);font-weight:600}
+
+/* Secciones */
+.panel{
+  min-height:100svh;display:grid;place-items:center;padding:28px;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  transition: filter .35s ease, opacity .35s ease, transform .35s ease;
+  will-change: filter, opacity, transform;
+}
+.inner{max-width:860px;text-align:center;animation:fadeIn .6s ease both}
+.panel img{
+  width:min(720px,92vw);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.5);margin:14px 0
+}
+
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Enfoque: activa nítida, resto borroso/atenuado */
+.panel.active{
+  filter:none; opacity:1; transform:none;
+}
+.panel.inactive{
+  filter: blur(4px);
+  opacity:.35;
+  transform: scale(.985);
+  pointer-events:none; /* evita interacciones en secciones no activas */
+}
+
+/* Accesibilidad: reducir movimiento si el usuario lo prefiere */
+@media (prefers-reduced-motion: reduce) {
+  .panel{transition:none}
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 columnas */
+  gap: 12px;
+  width: min(720px, 92vw);  /* mismo ancho que una imagen normal */
+  margin: 14px auto;
+}
+
+.photo-grid img,
+.photo-grid video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* recorta para que llene el cuadro */
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.4);
+  transition: transform .25s ease;
+}
+
+.photo-grid img:hover,
+.photo-grid video:hover {
+  transform: scale(1.03);
+}
